@@ -1,5 +1,18 @@
 # procrustes-en-it
 
+# Short introduction
+
+In machine learning, each word is represented by a vector, a list of numbers. Words used in similar contexts in large amounts of text get similar vectors, so closeness between vectors (measured by the angle between them) reflects closeness in meaning.
+
+For example, running my code gives this vector for the English word "algebra" (the first 10 of its 300 numbers):
+
+```text
+[-0.051 -0.023 -0.056  0.034 -0.028  0.034  0.041 -0.068  0.004  0.02 ]
+```
+
+The individual numbers mean nothing on their own; only the relations between vectors do. The vectors I use (fastText) give each word one fixed vector, whatever sentence it appears in, so a word with several meanings gets a vector dominated by its most common one.
+
+An English space and an Italian space are trained separately, so their coordinates don't match. This project finds the rotation that aligns them, and uses it to translate words.
 ## What the code does
 
 1. Loads the first 100,000 fastText word vectors (Wikipedia, 300 dimensions) for English and Italian.
