@@ -55,13 +55,13 @@ All vectors are normalized to unit length when loaded, so the dot product used f
 
 ## Where things are in the code
 
-| Function | Purpose | Essay section |
-|---|---|---|
-| `load_vectors(lang)` | Streams, caches and reads the fastText vectors; lowercases words; normalizes to unit length | 3 |
-| `load_dict(name)` | Reads a MUSE dictionary into (English, Italian) pairs | 3 |
-| `procrustes(X, Y)` | Computes `W = UVᵀ` with one SVD | 2 |
-| `translate(W, E_src, E_tgt, rows, k)` | Rotates source vectors and returns the top-k Italian neighbours by cosine | 3 |
-| `main()` | Training, evaluation, hubness check, error samples, examples | 3, 4 |
+| Function | Purpose |
+|---|---|
+| `load_vectors(lang)` | Streams, caches and reads the fastText vectors; lowercases words; normalizes to unit length |
+| `load_dict(name)` | Reads a MUSE dictionary into (English, Italian) pairs |
+| `procrustes(X, Y)` | Computes `W = UVᵀ` with one SVD |
+| `translate(W, E_src, E_tgt, rows, k)` | Rotates source vectors and returns the top-k Italian neighbours by cosine |
+| `main()` | Training, evaluation, hubness check, error samples, examples |
 
 Notation note: the essay writes vectors as columns (`WX ≈ Y`), while the code stores one word per row, so the code uses `Y.T @ X` and `E @ W.T`. It is the same mathematics, transposed.
 
